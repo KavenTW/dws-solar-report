@@ -60,7 +60,7 @@ export default function PortfolioExecSummary({ pf, projects }) {
         {/* Computed from the included assets rather than seeded, so the site
             count and the state breakdown can never drift from the data. */}
         <p className="portfolio-para" style={{ marginTop: 0 }}>
-          <strong>{ok.length} site{ok.length !== 1 ? 's' : ''}</strong> were provided for assessment, located across {stateCount} state{stateCount !== 1 ? 's' : ''}: {stateBreakdown}. Each site was assessed for its maximum rooftop and carport solar deployment potential, together with the site constraints that would need to be addressed before a project could advance; no site was excluded from the assessment.
+          <strong>{ok.length} site{ok.length !== 1 ? 's' : ''}</strong> were provided for assessment, located across {stateCount} state{stateCount !== 1 ? 's' : ''}: {stateBreakdown}. Each site was assessed for its maximum rooftop and carport solar deployment potential, together with the other site considerations that would need to be addressed before a project could advance; no site was excluded from the assessment.
         </p>
         {pf.execSummary.split('\n').filter(Boolean).map((para, i) => (
           <p key={i} className="portfolio-para">{para}</p>

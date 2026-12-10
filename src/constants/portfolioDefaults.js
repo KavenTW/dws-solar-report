@@ -25,7 +25,7 @@ export const PORTFOLIO_DEFAULTS = {
   scopeItems: [
     'Solar Capacity Assessment | Rooftop: where applicable, an estimate of the maximum rooftop solar capacity that could be accommodated based on building footprint and available rooftop area — an illustrative layout, estimated system capacity, and estimated annual production based on site solar resource assumptions.',
     'Solar Capacity Assessment | Carport: where applicable, a high-level estimate of the generation capacity that could be deployed through solar canopies based on parking lot footprint — an illustrative layout, estimated capacity supported by the parking area, and estimated annual production.',
-    'Site Constraint Identification | For each site, GCS will identify the key technical, commercial and data-related considerations that must be addressed in the next stage of feasibility assessments — roof age and replacement timing, structural capacity, electrical infrastructure, tenant electricity consumption data requirements, metering, constraints on sizing or monetization arising from jurisdictional electricity market rules, and other jurisdictional or operational considerations.',
+    'Site-Specific Considerations | For each site, GCS will identify the key technical, commercial and data-related considerations that must be addressed in the next stage of feasibility assessments — roof age and replacement timing, structural capacity, electrical infrastructure, tenant electricity consumption data requirements, metering, constraints on sizing or monetization arising from jurisdictional electricity market rules, and other jurisdictional or operational considerations.',
     'Portfolio Solar Deployment Potential | A portfolio-level summary across the evaluated sites — total estimated rooftop and parking canopy capacity, estimated annual generation potential, and further refinement of site prioritization for near-term opportunities and next steps.',
   ].join('\n'),
 
@@ -34,7 +34,7 @@ export const PORTFOLIO_DEFAULTS = {
   //     8 October bulleted outline. `## ` is a sub-heading, `- ` a bullet,
   //     `-- ` a sub-bullet, anything else a paragraph. ──
   execNarrative: [
-    'Great Circle Solar Management Corp. ("GCS") was engaged under Scope 1B of the executed advisory agreement to quantify the maximum solar deployment potential across 14 assets held in the EU - BVK, EU - Grundbesitz Global, EU - HUK and EU - GREF portfolios. Each site was assessed for the largest rooftop and carport systems its roof and parking areas could reasonably accommodate, and screened for preliminary technical, commercial and data considerations that would need to be addressed before it could advance. A market overview has been prepared for each of the six states, and an individual opportunity assessment for each asset.',
+    'Great Circle Solar Management Corp. ("GCS") was engaged under Scope 1B of the executed advisory agreement to quantify the maximum solar deployment potential across 14 assets held in the EU - BVK, EU - Grundbesitz Global, EU - HUK and EU - GREF portfolios. Each site was assessed for the largest rooftop and carport systems its roof and parking areas could reasonably accommodate, and screened for preliminary technical, commercial and data considerations that would need to be addressed before it could advance. A market overview has been prepared for each of the six states, and a site-by-site solar opportunity assessment for each asset.',
     'Across the portfolio, the assets could likely accommodate 31,401 kW DC in total — 22,678 kW DC on rooftops and 8,723 kW DC on parking canopies — producing an estimated 51,169 MWh in the first year of operation and avoiding approximately 15,696 tonnes of CO₂e annually, or 369,700 tonnes over a 25-year term.',
     'These system sizes represent an upper bound for buildable solar. Determining deliverable solar system sizes requires detailed technical and commercial project-level feasibility studies (“Project Feasibility”).',
     'The assets are grouped into three prioritization groups. Six assets totaling 10,726 kW fall into Group 1 and are recommended to advance to full Project Feasibility. Six assets totaling 17,822 kW fall into Group 2, each carrying project-level considerations to be addressed before advancing. The two remaining assets, both in Florida and totaling 2,853 kW, fall into Group 3, which reflects a lower prioritization for these projects. This grouping is directional only. It is intended to reflect opportunity identification for the prioritization of pursuing Project Feasibility.',
@@ -43,21 +43,16 @@ export const PORTFOLIO_DEFAULTS = {
     'For the assets confirmed, GCS recommends proceeding to full Project Feasibility. This is a stage-gated sequence of GCS and third-party engineering studies, beginning with electrical load analysis, which determines the system size every later study is scoped against, and continuing through structural assessments, geotechnical assessments where carport structures are proposed, and electrical assessments through to interconnection applications to the local utility.',
   ].join('\n'),
 
-  // One row per line: Action | Owner | Timing.
-  execActions: [
-    'Confirm which assets advance to full project feasibility | DWS + GCS | Immediate',
-    'Confirm roof replacement schedules and capital plans | DWS | Before sequencing',
-    'Provide tenant electricity consumption and interval load data | DWS / tenants | Before load analysis',
-    'Commission electrical load analysis on selected assets | GCS | Stage 1',
-    'Engage locally licensed engineering firms for third-party studies | GCS to coordinate | Stage 2 onward',
-    'Confirm investment objectives, hold periods and return requirements | DWS | Before groups are treated as a recommendation',
-  ].join('\n'),
+  // Action Items table (one row per line: Action | Owner | Timing).
+  // Seeded empty on 10 December 2026 at the reviewer's request; the block
+  // hides while empty.
+  execActions: '',
 
   // ── Portfolio Generation & Emissions page (narrative beneath the computed
   //     KPI strip and charts). The engagement itself is introduced once, in
   //     the written Executive Summary, so this copy does not restate it. ──
   execSummary: [
-    'Assets are grouped into three prioritization groups reflecting deployment potential and site readiness, as set out in Proposed Asset Prioritization. A market one-pager for each state summarizes the utility billing framework, REC program availability and key development considerations, and summarizes the projects analyzed in that state. The individual opportunity assessments are provided in the appendices.',
+    'Assets are grouped into three prioritization groups reflecting deployment potential and site readiness, as set out in Proposed Asset Prioritization. A market one-pager for each state summarizes the utility billing framework, REC program availability and key development considerations, and summarizes the projects analyzed in that state. The site-by-site solar opportunity assessments are provided in the appendices.',
     'System sizing and generation estimates are derived from solar production simulation; roof and parking areas from aerial measurement; and avoided-emissions estimates from published regional grid-emissions factors. All figures are preliminary desktop estimates and are subject to the further detailed analysis described in each asset assessment and in the Next Steps section at the end of this document.',
   ].join('\n\n'),
 
@@ -132,7 +127,7 @@ export const PORTFOLIO_DEFAULTS = {
 
   // ── Proposed immediate actions (bullet list at the end of Next Steps).
   //     Seeded empty on 26 November 2026: its one line repeated the first row
-  //     of the Executive Summary's Action Items. The block hides while empty. ──
+  //     of the Executive Summary Action Items (since removed). The block hides while empty. ──
   nextActions: '',
 
   // ── Document-level disclaimer (renders once, at the very end) ──
@@ -157,18 +152,17 @@ export const PORTFOLIO_DEFAULTS = {
       projectSummary: [
         'Mature solar market.',
         'High avoidable energy charges and strong solar resource.',
-        'Majority of state serviced by three primary utilities which are regulated by the CPUC. Select municipalities are served by smaller utilities, of which some are represented in this portfolio.',
+        'Majority of state serviced by three primary utilities which are regulated by the California Public Utilities Commission (CPUC). Select municipalities are served by smaller utilities, of which some are represented in this portfolio.',
       ].join('\n'),
       marketPosition: [
         'High retail and solar-avoided charges for daytime heavy power consumers.',
         'Strongest where daytime demand is sustained.',
-        'Weaker weighted average avoided charges when solar output would largely be exported to the grid at approximately wholesale rates.',
       ].join('\n'),
       utilityBilling: [
         'Solar offsets retail rates when instantaneously offsetting on-site consumption.',
         'Exports are credited hourly, below the retail import rate.',
         'Demand and non-bypassable charges are not uniformly reduced.',
-        'Best practice requires modeling historic interval loads and simulated solar production against the solar tariff.',
+        'Optimal solar sizing requires modeling historic interval loads and simulated solar production against the solar tariff.',
       ].join('\n'),
       recProgram: [
         'Voluntary REC market; no standardized state contract.',
@@ -184,7 +178,7 @@ export const PORTFOLIO_DEFAULTS = {
         'Courtyard at the Commons | Strong candidate; assessment of space constraints warranted.',
         'DC Station Retail | Strong candidate, recommended to advance to feasibility in the first phase.',
         'Tuscany on Fig | Strong candidate; solar should be considered as part of the planned redevelopment and new construction.',
-        '100 Hamilton | Favorable municipal net-metering program, though fixed costs weigh heavily at this system scale.',
+        '100 Hamilton | Favorable municipal net-metering program. Small system size likely; smaller systems tend to be more challenging economically.',
       ].join('\n'),
       projectsIntro: '',
     },
