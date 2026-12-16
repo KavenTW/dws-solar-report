@@ -25,7 +25,7 @@ export const PORTFOLIO_DEFAULTS = {
   scopeItems: [
     'Solar Capacity Assessment | Rooftop: where applicable, an estimate of the maximum rooftop solar capacity that could be accommodated based on building footprint and available rooftop area — an illustrative layout, estimated system capacity, and estimated annual production based on site solar resource assumptions.',
     'Solar Capacity Assessment | Carport: where applicable, a high-level estimate of the generation capacity that could be deployed through solar canopies based on parking lot footprint — an illustrative layout, estimated capacity supported by the parking area, and estimated annual production.',
-    'Site-Specific Considerations | For each site, GCS will identify the key technical, commercial and data-related considerations that must be addressed in the next stage of feasibility assessments — roof age and replacement timing, structural capacity, electrical infrastructure, tenant electricity consumption data requirements, metering, constraints on sizing or monetization arising from jurisdictional electricity market rules, and other jurisdictional or operational considerations.',
+    'Site-Specific Considerations | For each site, GCS will identify the key technical, commercial and data-related considerations that must be addressed in the next stage of feasibility assessments — roof age and replacement timing, structural capacity, electrical infrastructure, tenant electricity consumption data requirements, metering arrangements, constraints on sizing or monetization arising from jurisdictional electricity market rules, and other jurisdictional or operational considerations.',
     'Portfolio Solar Deployment Potential | A portfolio-level summary across the evaluated sites — total estimated rooftop and parking canopy capacity, estimated annual generation potential, and further refinement of site prioritization for near-term opportunities and next steps.',
   ].join('\n'),
 
@@ -101,7 +101,7 @@ export const PORTFOLIO_DEFAULTS = {
   keyConsiderations: [
     'On-site load analysis | System sizing in this document reflects the maximum buildable area, not the load available to absorb it. Detailed analysis of on-site electrical load is required at each site to inform final system sizing, and a review of metering infrastructure is required to confirm which meters to proceed with before electrical feasibility is commissioned.',
     'Roof age and replacement timing | Several assets have roof replacements already scheduled. Where a replacement falls within the early years of a system\'s operating life, the solar installation should be coordinated with those works rather than advanced ahead of them, to avoid removing and reinstalling an array.',
-    'Objective and return alignment | The prioritization proposed in this document reflects deployment potential and site readiness. Confirmation of DWS investment objectives, hold periods and return requirements is required before the priority groups can be treated as an investment recommendation.',
+    'Objective and return alignment | The prioritization proposed in this document reflects deployment potential and site readiness. Ultimate project viability will also depend on DWS investment objectives, hold periods and return requirements.',
   ].join('\n'),
 
   // ── Methodology & basis of estimates (renders after the TOC) ──
@@ -120,7 +120,7 @@ export const PORTFOLIO_DEFAULTS = {
     'Point of interconnection — The location where a solar system connects to the utility or customer electrical infrastructure; a key driver of electrical feasibility cost.',
     'Net metering / Net Billing Tariff (NBT) — Utility frameworks that determine how exported solar energy is credited.',
     'Renewable Energy Certificate (REC) — A tradeable certificate representing the environmental attributes of one MWh of renewable generation.',
-    'WAIRE — The South Coast AQMD Warehouse Actions and Investments to Reduce Emissions program, under which qualifying on-site solar earns compliance points.',
+    'Warehouse Actions and Investments to Reduce Emissions (WAIRE) — A South Coast AQMD program under which qualifying on-site solar earns compliance points.',
     'Geotechnical assessment — Subsurface investigation confirming foundation conditions, required for carport structures.',
     'CO₂e — Carbon-dioxide equivalent, the standard unit for greenhouse-gas accounting.',
   ].join('\n'),
@@ -133,7 +133,7 @@ export const PORTFOLIO_DEFAULTS = {
   // ── Document-level disclaimer (renders once, at the very end) ──
   disclaimer: [
     'This document presents preliminary estimates based on desktop analysis, simulation outputs, and publicly available data for the assets identified herein. All figures are projections subject to change following site survey, structural engineering review, utility interconnection study, and final equipment selection.',
-    'Grid emissions factors are drawn from published regional grid data; avoided-emissions figures assume full displacement of grid electricity by solar generation and include module degradation over the stated term. State-level market commentary is directional screening, not underwriting or legal advice. Utility tariffs, program rules and REC values must be confirmed for each asset at the time of contracting.',
+    'Grid emissions factors are drawn from published regional grid data; avoided-emissions figures assume full displacement of grid electricity by solar generation and include module degradation over the stated term. State-level market commentary is directional screening, not specific regulatory or legal advice. Utility tariffs, program rules and REC values must be confirmed for each asset at the time of contracting.',
     'This document does not constitute a binding contract, engineering certification, or financial, tax or legal advice.',
   ].join('\n\n'),
 
@@ -150,9 +150,9 @@ export const PORTFOLIO_DEFAULTS = {
       subtitle: 'Rooftop & Carport Solar Market One-Pager',
       repUtility: 'PG&E, SCE and SDG&E; municipal utilities assessed separately',
       projectSummary: [
-        'Mature solar market.',
-        'High avoidable energy charges and strong solar resource.',
+        'Mature solar market with a strong solar resource and high avoidable energy charges.',
         'Majority of state serviced by three primary utilities which are regulated by the California Public Utilities Commission (CPUC). Select municipalities are served by smaller utilities, of which some are represented in this portfolio.',
+        'Primary utilities bill solar under the CPUC Net Billing Tariff (NBT); municipal utilities set their own programs.',
       ].join('\n'),
       marketPosition: [
         'High retail and solar-avoided charges for daytime heavy power consumers.',
@@ -171,7 +171,7 @@ export const PORTFOLIO_DEFAULTS = {
       devConsiderations: [
         'AB 2143 prevailing-wage and reporting requirements apply.',
         'Interconnection processes are well established and standardized for the primary utilities.',
-        'Warehouse properties located in the South Coast AQM District over 100,000 SF may unlock additional monetization opportunities through the WAIRE program.',
+        'Solar on warehouses of 100,000 SF or more in the South Coast AQMD can earn WAIRE compliance points; not applicable to the current California assets.',
       ].join('\n'),
       groupingRationale: [
         'Eastland Center | Strong candidate, recommended to advance to feasibility in the first phase.',
@@ -208,7 +208,7 @@ export const PORTFOLIO_DEFAULTS = {
         'The 1 MW cap can prevent full use of large roofs.',
       ].join('\n'),
       groupingRationale: [
-        'Tropical Center II | Any new system must serve load beyond that already met by the existing rooftop array, on a roof at mid-life.',
+        'Tropical Center II | Large rooftop solar system already exists at this facility. An additional system would address surplus on-site loads. Net metering would not be available for a system greater than 1 MW, so on-site load will determine system size. A system larger than 1 MW would not be allowed to export surplus electricity to the grid.',
       ].join('\n'),
       projectsIntro: '',
     },
@@ -231,7 +231,7 @@ export const PORTFOLIO_DEFAULTS = {
         'Avoided rates are currently moderate but Northern Illinois is in the PJM wholesale market region which has been experiencing increases in electricity pricing recently, which is anticipated to continue as demand surges.',
       ].join('\n'),
       recProgram: [
-        'State led REC program applies to behind the meter installations covering 10 kW AC to 2 MW AC.',
+        'State-led REC program applies to behind-the-meter installations up to 5 MW AC.',
         '2026 approvals use a 15-year REC contract.',
         '15% is paid at energization, the balance over six years.',
         'Pricing, capacity and timing are confirmed each program year.',
@@ -256,7 +256,7 @@ export const PORTFOLIO_DEFAULTS = {
         'Moderate resource and commercial prices.',
       ].join('\n'),
       utilityBilling: [
-        'System size capped at 2 MW.',
+        'Net metering eligibility capped at 2 MW AC.',
         'Excess kWh carry forward and applied to reduce future bills for up to twelve months.',
         'Annual residual credits settle at the avoided-energy rate.',
         'Solar will not offset all bill charges — Demand and minimum-bill components remain.',
@@ -310,8 +310,6 @@ export const PORTFOLIO_DEFAULTS = {
         'Consumer electricity market dominated by retailers (over 100 retailers across the state)',
       ].join('\n'),
       marketPosition: [
-        'Strong resource, particularly in North and West Texas.',
-        'On-site arrangements are more workable than in Florida or North Carolina.',
         'Low energy prices limit avoided-cost value.',
       ].join('\n'),
       utilityBilling: [

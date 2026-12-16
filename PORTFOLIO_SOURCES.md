@@ -135,8 +135,12 @@ the methodology page describes the monthly figures on that basis.
 - **Grid emissions factors** (lbs CO₂e/MWh, total output emission rates by
   eGRID subregion): U.S. EPA eGRID summary tables — CAMX 430 (CA), FRCC 785
   (FL), RFCW 916 (IL), AZNM 706 (NV), SRVC 596 (NC), ERCT 737 (TX).
-- **Equivalent homes**: U.S. EIA average annual household electricity
-  consumption (~10.6 MWh/yr).
+- **Equivalent homes**: U.S. EIA Electric Power Annual 2025 (data for 2025,
+  released October 2026) — average residential sales per customer, 10,491 kWh/yr
+  = 1,519,150,969 MWh residential sales (Table 2.2) ÷ 144,800,940 residential
+  customers (Table 2.1). Replaced 10,632 kWh (EIA 2021) on 16 December 2026.
+- **25-year generation**: year-by-year sum of modeled generation over the
+  stated term with 0.5%/yr module degradation, matching lifetime CO₂e.
 - **Lifetime CO₂e**: year-by-year sum over the stated term with 0.5%/yr module
   degradation applied.
 - **Feasibility cost estimates**: indicative quotes from independent

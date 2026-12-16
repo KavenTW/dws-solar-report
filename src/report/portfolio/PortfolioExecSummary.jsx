@@ -1,7 +1,7 @@
 import { STATE_ORDER } from '../../constants/portfolioDefaults';
 import PortfolioGeneration from './PortfolioGeneration';
 
-const AVG_HOME_KWH_YR = 10632; // U.S. EIA average annual household consumption
+import { AVG_HOME_KWH_YR } from '../../utils/calculations';
 
 /**
  * Portfolio Generation & Emissions: KPI strip, portfolio-wide generation and

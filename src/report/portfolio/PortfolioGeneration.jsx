@@ -1,6 +1,5 @@
 import MonthlyProductionChart from '../MonthlyProductionChart';
-
-const AVG_HOME_KWH_YR = 10632; // U.S. EIA average annual household consumption
+import { AVG_HOME_KWH_YR, AVG_HOME_NOTE } from '../../utils/calculations';
 
 /**
  * Portfolio-wide generation and avoided emissions — the per-asset "Annual
@@ -25,6 +24,7 @@ export default function PortfolioGeneration({ projects }) {
   const annualCO2e = ok.reduce((s, x) => s + Math.round(x.calc.annualCO2e || 0), 0);
   // The asset reports print lifetime CO₂e to the nearest 100 tonnes; match them.
   const lifetimeCO2e = ok.reduce((s, x) => s + Math.round((x.calc.lifetimeCO2e || 0) / 100) * 100, 0);
+  const lifetimeMwh = ok.reduce((s, x) => s + Math.round((x.calc.lifetimeMwh || 0) / 100) * 100, 0);
   // Divide the portfolio total rather than summing per-asset rounded figures:
   // summing drifted a home clear of the KPI strip on the same page.
   const equivHomes = Math.round((annualMwh * 1000) / AVG_HOME_KWH_YR);
@@ -55,6 +55,7 @@ export default function PortfolioGeneration({ projects }) {
         <table className="fin-table">
           <tbody>
             <tr><td>Annual Generation</td><td>{annualMwh.toLocaleString()} MWh</td></tr>
+            <tr><td>{termLabel} Generation</td><td>{lifetimeMwh.toLocaleString()} MWh</td></tr>
             <tr><td>Annual Avoided CO₂e</td><td><strong>{annualCO2e.toLocaleString()} tonnes</strong></td></tr>
             <tr><td>{termLabel} Avoided CO₂e</td><td><strong>{lifetimeCO2e.toLocaleString()} tonnes</strong></td></tr>
             <tr><td>Equiv. U.S. Homes / Year*</td><td>~{equivHomes.toLocaleString()} homes</td></tr>
@@ -64,7 +65,7 @@ export default function PortfolioGeneration({ projects }) {
           Avoided emissions apply each asset&rsquo;s own regional grid emissions factor to its modeled generation and are summed across the portfolio; the factors and sources are stated in the individual asset reports. Figures assume full displacement of grid electricity by solar generation and include module degradation over the term.
         </div>
         <div className="footnote" style={{ marginTop: '6px' }}>
-          * Equivalent homes calculation based on U.S. EIA average annual household electricity consumption (10,632 kWh/yr).
+          * Equivalent homes calculation based on {AVG_HOME_NOTE}.
         </div>
       </div>
     </>

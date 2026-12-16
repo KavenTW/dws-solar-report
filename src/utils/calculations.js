@@ -1,7 +1,12 @@
 const CONSTANTS = {
   lbsPerTonne:  2204.62,
-  avgHomeKwhYr: 10632,
+  // U.S. EIA Electric Power Annual 2025: residential sales 1,519,150,969 MWh
+  // ÷ 144,800,940 residential customers (Tables 2.2 and 2.1).
+  avgHomeKwhYr: 10491,
 };
+
+export const AVG_HOME_KWH_YR = CONSTANTS.avgHomeKwhYr;
+export const AVG_HOME_NOTE = "U.S. EIA average annual residential electricity sales per customer, 2025 (10,491 kWh/yr)";
 
 const roundup = (val, dec) => {
   const f = Math.pow(10, dec);
@@ -77,6 +82,10 @@ export function computeCalc(p) {
   const lifetimeCO2e = Array.from({ length: p.ppaTerm }, (_, i) =>
     (annualKwh * Math.pow(1 - p.degradationRate, i) / 1000) * p.gridEmissionsIntensity / CONSTANTS.lbsPerTonne
   ).reduce((a, b) => a + b, 0);
+  // Same term and degradation as lifetimeCO2e, so the two columns describe one series.
+  const lifetimeMwh  = Array.from({ length: p.ppaTerm || 0 }, (_, i) =>
+    annualKwh * Math.pow(1 - p.degradationRate, i) / 1000
+  ).reduce((a, b) => a + b, 0);
   const equivHomes   = Math.round(annualKwh / (p.avgHomeKwhYr || CONSTANTS.avgHomeKwhYr));
 
   // Cumulative savings scenarios
@@ -121,7 +130,7 @@ export function computeCalc(p) {
     waireYear1ValueUSD, waireYear1SavingsUSD, waireRecurringPoints, waireRecurringValueUSD,
     waire15YrOnlyPoints, waire15YrTotalPoints, waire15YrTotalValueUSD, waireYrs2to15ValueUSD,
     waireYear1MktValueUSD, waire15YrTotalMktValueUSD, waireYrs2to15MktValueUSD,
-    annualCO2e, lifetimeCO2e, equivHomes,
+    annualCO2e, lifetimeCO2e, lifetimeMwh, equivHomes,
     savingsLabels, scenarios,
   };
 }

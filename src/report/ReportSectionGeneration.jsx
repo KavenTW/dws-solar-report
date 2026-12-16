@@ -1,4 +1,5 @@
 import MonthlyProductionChart from './MonthlyProductionChart';
+import { AVG_HOME_NOTE } from '../utils/calculations';
 
 export default function ReportSectionGeneration({ p, calc, titleSuffix }) {
   // eGRID total output rates are CO₂e, and the label names the source rather
@@ -32,6 +33,7 @@ export default function ReportSectionGeneration({ p, calc, titleSuffix }) {
                 {p.gridEmissionsRegion && <tr><td>Jurisdiction</td><td>{p.gridEmissionsRegion}</td></tr>}
                 <tr><td>Grid Emissions Factor (EPA eGRID)*</td><td>{lbsMwhStr}</td></tr>
                 <tr><td>Annual Generation</td><td>{Math.round(calc.annualMwh).toLocaleString()} MWh</td></tr>
+                <tr><td>{p.ppaTerm}-Year Generation</td><td>{(Math.round((calc.lifetimeMwh || 0) / 100) * 100).toLocaleString()} MWh</td></tr>
                 <tr><td>Annual Avoided CO₂e</td><td><strong>{Math.round(calc.annualCO2e).toLocaleString()} tonnes</strong></td></tr>
                 <tr><td>{p.ppaTerm}-Year Avoided CO₂e</td><td><strong>{(Math.round(calc.lifetimeCO2e / 100) * 100).toLocaleString()} tonnes</strong></td></tr>
                 <tr><td>Equiv. {p.equivHomesLabel} Homes / Year**</td><td>~{Math.round(calc.equivHomes).toLocaleString()} homes</td></tr>
@@ -46,7 +48,7 @@ export default function ReportSectionGeneration({ p, calc, titleSuffix }) {
               * CO₂e avoidance estimates are based on the applicable regional grid emissions factor from {p.gridEmissionsSource || 'U.S. EPA eGRID / applicable grid authority'}. Figures assume full displacement of grid electricity by solar generation and include module degradation over the {p.ppaTerm}-year term. Actual avoided emissions may vary with changes to grid fuel mix, system output, and site consumption patterns.
             </div>
             <div className="footnote" style={{ marginTop: '6px' }}>
-              ** Equivalent homes calculation based on U.S. EIA average annual household electricity consumption (10,632 kWh/yr).
+              ** Equivalent homes calculation based on {AVG_HOME_NOTE}.
             </div>
           </div>
         )}

@@ -7,6 +7,8 @@ const numOrDash = v => (v > 0 ? num(v) : '—');
 // Rounding the same way here keeps the summary tied to the appendix a reader
 // checks it against.
 const co2Lifetime = v => Math.round((v || 0) / 100) * 100;
+// 25-year generation rounds the same way as the asset reports print it.
+const mwhLifetime = v => Math.round((v || 0) / 100) * 100;
 
 /**
  * One row per asset: capacity split, generation and avoided emissions. Shared
@@ -25,7 +27,7 @@ const co2Lifetime = v => Math.round((v || 0) / 100) * 100;
 export default function AssetSummaryTable({ groups, tiers, showGroupLabels = true, showTotals = true, showState = false }) {
   const tierOf = buildGroupLookup(tiers);
   const showGroupColumn = !showGroupLabels;
-  const colCount = (showGroupColumn ? 8 : 7) + (showState ? 1 : 0);
+  const colCount = (showGroupColumn ? 9 : 8) + (showState ? 1 : 0);
   const all = groups.flatMap(g => g.assets);
   // Capacity columns total the ROUNDED row values, so the printed column adds
   // up to the printed total. Summing the raw values first and rounding once is
@@ -39,6 +41,7 @@ export default function AssetSummaryTable({ groups, tiers, showGroupLabels = tru
     totalDC:   sum(x => x.calc.totalDCkW),
     mwh:       sum(x => x.calc.annualMwh),
     annualCO2: sum(x => x.calc.annualCO2e),
+    lifeMwh:   all.reduce((s, x) => s + mwhLifetime(x.calc.lifetimeMwh), 0),
     lifeCO2:   all.reduce((s, x) => s + co2Lifetime(x.calc.lifetimeCO2e), 0),
   };
 
@@ -48,20 +51,24 @@ export default function AssetSummaryTable({ groups, tiers, showGroupLabels = tru
   // the closing "t)" on a line of its own.
   const terms = [...new Set(all.map(x => x.p.ppaTerm).filter(Boolean))];
   const lifeLabel = terms.length === 1 ? `${terms[0]}-Yr CO₂e (t)` : 'Lifetime CO₂e (t)';
+  const lifeMwhLabel = terms.length === 1 ? `${terms[0]}-Yr MWh` : 'Lifetime MWh';
+  // Column widths: seven numeric columns share what six used to.
+  const numW = showGroupColumn ? '8.5%' : '10%';
 
   return (
     <table className="market-table asset-summary">
       <thead>
         <tr>
-          <th style={{ width: showGroupColumn ? '20%' : (showState ? '24%' : '28%') }}>Asset</th>
+          <th style={{ width: showGroupColumn ? '18.5%' : (showState ? '22%' : '30%') }}>Asset</th>
           {showState && <th style={{ width: '8%' }}>State</th>}
-          <th className="num" style={{ width: showGroupColumn ? '9%' : '12%' }}>Rooftop kW DC</th>
-          <th className="num" style={{ width: showGroupColumn ? '9%' : '12%' }}>Carport kW DC</th>
-          <th className="num" style={{ width: showGroupColumn ? '9%' : '12%' }}>Total kW DC</th>
-          <th className="num" style={{ width: showGroupColumn ? '9%' : '12%' }}>Yr-1 MWh</th>
-          <th className="num" style={{ width: showGroupColumn ? '10%' : '12%' }}>Annual CO₂e (t)</th>
-          <th className="num" style={{ width: showGroupColumn ? '10%' : '12%' }}>{lifeLabel}</th>
-          {showGroupColumn && <th style={{ width: '24%' }}>Prioritization</th>}
+          <th className="num" style={{ width: numW }}>Rooftop kW DC</th>
+          <th className="num" style={{ width: numW }}>Carport kW DC</th>
+          <th className="num" style={{ width: numW }}>Total kW DC</th>
+          <th className="num" style={{ width: numW }}>Yr-1 MWh</th>
+          <th className="num" style={{ width: numW }}>{lifeMwhLabel}</th>
+          <th className="num" style={{ width: numW }}>Annual CO₂e (t)</th>
+          <th className="num" style={{ width: numW }}>{lifeLabel}</th>
+          {showGroupColumn && <th style={{ width: '22%' }}>Prioritization</th>}
         </tr>
       </thead>
       <tbody>
@@ -83,6 +90,7 @@ export default function AssetSummaryTable({ groups, tiers, showGroupLabels = tru
                   <td className="num">{numOrDash(p.carportSizeDCkW)}</td>
                   <td className="num">{num(calc.totalDCkW)}</td>
                   <td className="num">{num(calc.annualMwh)}</td>
+                  <td className="num">{mwhLifetime(calc.lifetimeMwh).toLocaleString()}</td>
                   <td className="num">{num(calc.annualCO2e)}</td>
                   <td className="num">{co2Lifetime(calc.lifetimeCO2e).toLocaleString()}</td>
                   {showGroupColumn && <td>{tier ? <span className="prio-tier">{tier}</span> : '—'}</td>}
@@ -99,6 +107,7 @@ export default function AssetSummaryTable({ groups, tiers, showGroupLabels = tru
             <td className="num">{num(t.carportDC)}</td>
             <td className="num">{num(t.totalDC)}</td>
             <td className="num">{num(t.mwh)}</td>
+            <td className="num">{t.lifeMwh.toLocaleString()}</td>
             <td className="num">{num(t.annualCO2)}</td>
             <td className="num">{t.lifeCO2.toLocaleString()}</td>
             {showGroupColumn && <td />}
