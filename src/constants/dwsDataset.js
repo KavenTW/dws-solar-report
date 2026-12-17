@@ -49,7 +49,7 @@ export const DWS_DATASET = [
    "roofReplacementYear": "",
    "rooftopAreaUsedSqFt": 105000,
    "rooftopTotalSqFt": 568100,
-   "carportAreaUsedSqFt": 440790,
+   "carportAreaUsedSqFt": 441000,
    "carportTotalSqFt": 1103000,
    "annualMwhHelioScope": 8029,
    "monthlyDistributions": [
@@ -173,7 +173,7 @@ export const DWS_DATASET = [
    "showMarketContextSection": false,
    "showNextStepsSection": true,
    "showDisclaimerSection": true,
-   "additionalNotes": "An existing rooftop solar system is installed behind the meter of the Target tenant space. Further investigation of the existing system is recommended to confirm its point of interconnection and the technical feasibility of an additional system.\nThe number of points of interconnection will depend on the existing electrical layout and metering arrangement, to be confirmed during electrical feasibility.\nThere is potential for carport solar on the north parking lot; it is not included here, as a system of that size would likely exceed the capacity of the existing electrical infrastructure, and can be evaluated during the detailed design phase.\nCarport layouts to be coordinated with existing parking-lot pole lighting.\nA geotechnical assessment is recommended to confirm carport foundation feasibility.\nUnderground utility locates and trenching will be required to route carport circuits.",
+   "additionalNotes": "An existing rooftop solar system is installed behind the meter of the Target tenant space. Further investigation of the existing system is recommended to confirm its point of interconnection and the technical feasibility of an additional system.\nSizing of an additional system should consider offsetting common-area loads as well as the anchor tenant’s load.\nThe number of points of interconnection will depend on the existing electrical layout and metering arrangement, to be confirmed during electrical feasibility.\nThere is potential for carport solar on the north parking lot; it is not included here, as a system of that size would likely exceed the capacity of the existing electrical infrastructure, and can be evaluated during the detailed design phase.\nCarport layouts to be coordinated with existing parking-lot pole lighting.\nA geotechnical assessment is recommended to confirm carport foundation feasibility.\nUnderground utility locates and trenching will be required to route carport circuits.",
    "pointsOfInterconnection": 5,
    "feasElectricalMin": 5000,
    "feasElectricalMax": 10000,

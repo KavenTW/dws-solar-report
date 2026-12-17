@@ -17,7 +17,7 @@ export const PORTFOLIO_DEFAULTS = {
   reportMeta: 'Preliminary Solar Development Opportunity Assessment',
   preparedFor: 'DWS Asset Management',
   preparedBy: 'Great Circle Solar Management Corp.',
-  reportDate: 'November 26, 2026',
+  reportDate: 'December 17, 2026',
 
   // ── Scope of engagement — Scope 1B of the executed advisory agreement.
   //     Reproduced for the client's reference; edit only against the agreement. ──
@@ -35,7 +35,7 @@ export const PORTFOLIO_DEFAULTS = {
   //     `-- ` a sub-bullet, anything else a paragraph. ──
   execNarrative: [
     'Great Circle Solar Management Corp. ("GCS") was engaged under Scope 1B of the executed advisory agreement to quantify the maximum solar deployment potential across 14 assets held in the EU - BVK, EU - Grundbesitz Global, EU - HUK and EU - GREF portfolios. Each site was assessed for the largest rooftop and carport systems its roof and parking areas could reasonably accommodate, and screened for preliminary technical, commercial and data considerations that would need to be addressed before it could advance. A market overview has been prepared for each of the six states, and a site-by-site solar opportunity assessment for each asset.',
-    'Across the portfolio, the assets could likely accommodate 31,401 kW DC in total — 22,678 kW DC on rooftops and 8,723 kW DC on parking canopies — which, if installed in full, would produce an estimated 51,169 MWh in the first year of operation and avoiding approximately 15,696 tonnes of CO₂e annually, or 369,700 tonnes over a 25-year term.',
+    'Across the portfolio, the assets could likely accommodate 31,401 kW DC in total — 22,678 kW DC on rooftops and 8,723 kW DC on parking canopies — which, if installed in full, would produce an estimated 51,169 MWh in the first year of operation and avoid approximately 15,696 tonnes of CO₂e annually, or 369,700 tonnes over a 25-year term.',
     'These system sizes represent an upper bound for buildable solar. Determining deliverable solar system sizes requires detailed technical and commercial project-level feasibility studies (“Project Feasibility”).',
     'The assets are grouped into three prioritization groups. Six assets totaling 10,726 kW fall into Group 1 and are recommended to advance to full Project Feasibility. Six assets totaling 17,822 kW fall into Group 2, each carrying project-level considerations to be addressed before advancing. The two remaining assets, both in Florida and totaling 2,853 kW, fall into Group 3, which reflects a lower prioritization for these projects. This grouping is directional only. It is intended to reflect opportunity identification for the prioritization of pursuing Project Feasibility.',
     '## Next Steps',
@@ -53,7 +53,7 @@ export const PORTFOLIO_DEFAULTS = {
   //     the written Executive Summary, so this copy does not restate it. ──
   execSummary: [
     'Assets are grouped into three prioritization groups reflecting deployment potential and site readiness, as set out in Proposed Asset Prioritization. A market one-pager for each state summarizes the utility billing framework, REC program availability and key development considerations, and summarizes the projects analyzed in that state. The site-by-site solar opportunity assessments are provided in the appendices.',
-    'System sizing and generation estimates are derived from solar production simulation; roof and parking areas from aerial measurement; and avoided-emissions estimates from published regional grid-emissions factors. All figures are preliminary desktop estimates and are subject to the further detailed analysis described in each asset assessment and in the Next Steps section at the end of this document.',
+    'System sizing and generation estimates are derived from solar production simulation; roof and parking areas from aerial measurement; and avoided-emissions estimates from published regional grid-emissions factors. All figures are preliminary desktop estimates and are subject to the further detailed analysis described in each asset assessment and in the Next Steps section of this document.',
   ].join('\n\n'),
 
   // ── Next steps (narrative; stage-gate chips render beneath it) ──
@@ -151,7 +151,7 @@ export const PORTFOLIO_DEFAULTS = {
       repUtility: 'PG&E, SCE and SDG&E; municipal utilities assessed separately',
       projectSummary: [
         'Mature solar market with a strong solar resource and high avoidable energy charges.',
-        'Majority of state serviced by three primary utilities which are regulated by the California Public Utilities Commission (CPUC). Select municipalities are served by smaller utilities, of which some are represented in this portfolio.',
+        'Majority of state served by three primary utilities which are regulated by the California Public Utilities Commission (CPUC). Select municipalities are served by smaller utilities, of which some are represented in this portfolio.',
         'Primary utilities bill solar under the CPUC Net Billing Tariff (NBT); municipal utilities set their own programs.',
       ].join('\n'),
       marketPosition: [
@@ -177,7 +177,7 @@ export const PORTFOLIO_DEFAULTS = {
         'Eastland Center | Strong candidate, recommended to advance to feasibility in the first phase.',
         'Courtyard at the Commons | Strong candidate; assessment of space constraints warranted.',
         'DC Station Retail | Strong candidate, recommended to advance to feasibility in the first phase.',
-        'Tuscany on Fig | Strong candidate; solar should be considered as part of the planned redevelopment and new construction.',
+        'Tuscany on Fig | Recommended to advance to full Project Feasibility concurrent with the planned building redevelopment.',
         '100 Hamilton | Favorable municipal net-metering program. Small system size likely; smaller systems tend to be more challenging economically.',
       ].join('\n'),
       projectsIntro: '',
@@ -198,7 +198,7 @@ export const PORTFOLIO_DEFAULTS = {
       utilityBilling: [
         'Full retail rate net metering applies from 25 kW to 1,000 kW.',
         'Excess is carried forward as kWh credits.',
-        'Solar will not offset all bill charges — Service and demand charges remain.',
+        'Solar will not offset all bill charges — service and demand charges remain.',
       ].join('\n'),
       recProgram: [
         'Voluntary REC trading market.',
@@ -256,10 +256,9 @@ export const PORTFOLIO_DEFAULTS = {
         'Moderate resource and commercial prices.',
       ].join('\n'),
       utilityBilling: [
-        'Net metering eligibility capped at 2 MW AC.',
-        'Excess kWh carry forward and applied to reduce future bills for up to twelve months.',
+        'Excess kWh carry forward and are applied to reduce future bills for up to twelve months.',
         'Annual residual credits settle at the avoided-energy rate.',
-        'Solar will not offset all bill charges — Demand and minimum-bill components remain.',
+        'Solar will not offset all bill charges — demand and minimum-bill components remain.',
       ].join('\n'),
       recProgram: [
         'No material state REC procurement for new C&I projects.',
@@ -307,7 +306,7 @@ export const PORTFOLIO_DEFAULTS = {
       projectSummary: [
         'Strong resource and a flexible competitive retail market.',
         'No uniform statewide net-metering tariff.',
-        'Consumer electricity market dominated by retailers (over 100 retailers across the state)',
+        'Consumer electricity market dominated by retailers (over 100 retailers across the state).',
       ].join('\n'),
       marketPosition: [
         'Low energy prices limit avoided-cost value.',
@@ -325,8 +324,7 @@ export const PORTFOLIO_DEFAULTS = {
       ].join('\n'),
       devConsiderations: [
         'Availability of net metering programs is dependent on the load customer’s utility and retailer of choice.',
-        'No standard tariff or state-led programs create uncertainty around future power prices.',
-        'A deregulated energy market creates uncertainty with near- and long-term energy rates.',
+        'The absence of a standard tariff or state-led programs, together with a deregulated energy market, creates uncertainty around near- and long-term energy prices.',
       ].join('\n'),
       groupingRationale: [
         '1201 Avenue S | Deployment is gated by the delivery utility and the tenant’s retailer, and is best aligned with the tentative 2027 roof replacement; a credible candidate once those are confirmed.',
