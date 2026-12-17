@@ -105,7 +105,10 @@ non-California copies have been cleared.
 
 **Per-asset Site-Specific Considerations.** Drafted from the "technical notes
 unique to the project" column of "DWS EU Ops Data Request" (August 2026
-revision); airport distances and constraints as stated there.
+revision); airport distances and constraints as stated there. Eastland
+Center's existing rooftop array (behind the meter of the Target tenant) and the
+excluded north-lot carport were added from GCS internal review (R. Tahir,
+December 2026), not the ops workbook.
 
 **Applied data revision (August 2026).** System sizing, AC capacities,
 specific production, and Year-1 generation reflect the "DWS EU Ops Data
