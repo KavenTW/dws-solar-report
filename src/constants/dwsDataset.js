@@ -49,7 +49,7 @@ export const DWS_DATASET = [
    "roofReplacementYear": "",
    "rooftopAreaUsedSqFt": 105000,
    "rooftopTotalSqFt": 568100,
-   "carportAreaUsedSqFt": 441000,
+   "carportAreaUsedSqFt": 160000,
    "carportTotalSqFt": 1103000,
    "annualMwhHelioScope": 8029,
    "monthlyDistributions": [

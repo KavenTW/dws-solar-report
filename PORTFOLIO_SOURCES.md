@@ -108,7 +108,11 @@ unique to the project" column of "DWS EU Ops Data Request" (August 2026
 revision); airport distances and constraints as stated there. Eastland
 Center's existing rooftop array (behind the meter of the Target tenant) and the
 excluded north-lot carport were added from GCS internal review (R. Tahir,
-December 2026), not the ops workbook.
+December 2026), not the ops workbook. Eastland Center's carport area is
+160,000 ft², set by GCS on 17 December 2026 from the HelioScope canopy
+dimensions (≈150,000 ft² measured, rounded up); the ops workbook's 440,790 ft²
+was the whole parking area (≈6 W/ft² against ~20 W/ft² for every other
+carport). Exact figure to be confirmed from the HelioScope field segments.
 
 **Applied data revision (August 2026).** System sizing, AC capacities,
 specific production, and Year-1 generation reflect the "DWS EU Ops Data
